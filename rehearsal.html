@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QMC Party｜彩排預覽 V2.1</title>
+  <link rel="stylesheet" href="raffle.css">
+  <style>
+    *{box-sizing:border-box}body.admin{min-height:100vh;margin:0}body.screen{display:block;padding:0}a{color:#355e46}button,a.btn{touch-action:manipulation}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .rehearsal-label{display:inline-flex;align-items:center;justify-content:center;background:#ffe4a0;color:#75420f;border:1px solid #d1a344;border-radius:10px;padding:7px 12px;font-weight:800}
+    .rehearsal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .rehearsal-header h1{margin-top:6px}.rehearsal-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.preview-login{max-width:450px;margin:30px auto}
+    .mobile-wrap{width:min(100%,850px);margin:18px auto 0}.mobile-wrap .raffle{padding:0}.mobile-wrap .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.mobile-wrap .person-card{flex-wrap:nowrap}.mobile-wrap .raffle h2{padding:14px 14px 0;margin:0;font-size:20px;color:#713f2a}
+    .rehearsal-screen{max-width:none!important;min-height:100vh;display:flex;flex-direction:column;padding:clamp(14px,3vw,45px)!important}
+    .projection-content{min-height:70vh;display:flex;flex-direction:column}.projection-content .stage{flex:1;min-height:45vh}
+    .statusline{font-size:13px}.statusline[data-kind="error"]{color:#a33f2f}.statusline[data-kind="ok"]{color:#305740}
+    button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}
+    @media(max-width:600px){.rehearsal-header h1{font-size:25px}.rehearsal-actions{gap:6px}.rehearsal-actions .btn,.rehearsal-actions button{font-size:14px;padding:8px 10px}.mobile-wrap .raffle-body{padding:0 12px 12px}}
+  </style>
+</head>
+<body class="admin">
+<main id="previewRoot">
+  <header class="rehearsal-header">
+    <div><small>INNOLUX · RQ / QS / DQ</small><h1>2027 QMC Party</h1><p><span class="rehearsal-label">彩排專用 · 非正式結果</span></p></div>
+    <div class="rehearsal-actions"><a href="./admin.html">管理後台 ↗</a><button class="secondary" id="previewLogout" hidden>登出預覽</button></div>
+  </header>
+  <div id="message" class="notice" role="status" aria-live="polite">正在連線 Firebase…</div>
+  <section id="previewLogin" class="panel preview-login">
+    <h2 id="loginTitle">彩排預覽登入</h2><p class="muted">請使用原本的抽獎管理員帳號登入。此頁只讀取彩排資料，不會同步到正式活動網站。</p>
+    <form id="previewLoginForm">
+      <div class="field"><label for="previewEmail">Email</label><input id="previewEmail" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="previewPassword">密碼</label><input id="previewPassword" type="password" autocomplete="current-password" required></div>
+      <button id="previewLoginBtn" disabled>登入彩排預覽</button>
+    </form>
+  </section>
+  <section id="previewApp" hidden>
+    <nav class="rehearsal-actions" aria-label="彩排預覽模式">
+      <a id="mobileLink" class="btn secondary" href="./rehearsal.html?view=mobile">手機中獎預覽</a>
+      <a id="screenLink" class="btn secondary" href="./rehearsal.html?view=screen">大螢幕投影</a>
+    </nav>
+    <div class="mobile-wrap" id="mobileView" hidden>
+      <div class="raffle"><h2>🏆 即時中獎資訊</h2><div class="raffle-body"><p class="sync statusline" id="mobileStatus">正在取得彩排資料…</p><div id="raffleResults"><p class="loading-note">正在取得彩排資料…</p></div></div></div>
+      <p class="muted" style="text-align:center">同仁手機端的中獎資訊區塊預覽 · 不包含活動主頁其他內容</p>
+    </div>
+    <div class="projection-content" id="screenView" hidden>
+      <div class="bunting" aria-hidden="true"></div>
+      <div class="stage" id="stage"><div class="empty">正在取得彩排資料…</div></div>
+      <div class="screen-foot"><strong id="screenProgress">準備中</strong><span id="screenStatus" class="sync statusline">正在取得資料</span><span id="pager" class="pager"></span><div><button id="prev" class="secondary">上一頁</button> <button id="next" class="secondary">下一頁</button> <button id="fullscreen" class="secondary">全螢幕</button></div></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="./rehearsal.js?v=2.1"></script>
+</body></html>
